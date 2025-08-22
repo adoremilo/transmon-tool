@@ -1,0 +1,10 @@
+from transmon_tool import cli
+
+def test_unit_conversion():
+    x = 5.0
+    assert abs(cli.J_to_GHz(cli.GHz_to_J(x)) - x) < 1e-12
+
+def test_EJ_EC_ratio():
+    EJ, EC = 2e-23, 1e-24
+    ratio = cli.EJ_EC_ratio(EJ, EC)
+    assert abs(ratio - 20.0) < 1e-9
